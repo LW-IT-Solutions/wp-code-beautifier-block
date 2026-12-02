@@ -2,13 +2,13 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "code-beautifier-block/code",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"title": "Code Beautifier",
 	"category": "text",
 	"icon": "editor-code",
 	"description": "Highlighted code that stays inside the layout. Long lines wrap or scroll inside the block.",
 	"keywords": [ "code", "syntax", "highlight", "snippet", "pre" ],
-	"textdomain": "code-beautifier-block",
+	"textdomain": "lw-code-beautifier-block",
 	"attributes": {
 		"code": {
 			"type": "string",

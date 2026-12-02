@@ -32,8 +32,8 @@ final class Code_Beautifier_Highlighter {
 	 */
 	public static function languages() {
 		return array(
-			'auto'       => __( 'Detect automatically', 'code-beautifier-block' ),
-			'plain'      => __( 'Plain text', 'code-beautifier-block' ),
+			'auto'       => __( 'Detect automatically', 'lw-code-beautifier-block' ),
+			'plain'      => __( 'Plain text', 'lw-code-beautifier-block' ),
 			'apache'     => 'Apache',
 			'bash'       => 'Bash / Shell',
 			'clike'      => 'C / C++ / Java / Go',
@@ -64,16 +64,16 @@ final class Code_Beautifier_Highlighter {
 	 */
 	public static function label( $lang ) {
 		$labels = array(
-			'plain'      => __( 'Text', 'code-beautifier-block' ),
+			'plain'      => __( 'Text', 'lw-code-beautifier-block' ),
 			'apache'     => 'Apache',
 			'bash'       => 'Shell',
-			'clike'      => __( 'Code', 'code-beautifier-block' ),
+			'clike'      => __( 'Code', 'lw-code-beautifier-block' ),
 			'css'        => 'CSS',
 			'diff'       => 'Diff',
 			'dockerfile' => 'Dockerfile',
 			'html'       => 'HTML',
 			'http'       => 'HTTP',
-			'ini'        => __( 'Config', 'code-beautifier-block' ),
+			'ini'        => __( 'Config', 'lw-code-beautifier-block' ),
 			'javascript' => 'JavaScript',
 			'json'       => 'JSON',
 			'markdown'   => 'Markdown',

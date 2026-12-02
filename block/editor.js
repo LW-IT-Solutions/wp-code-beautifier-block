@@ -110,13 +110,13 @@
 		var parsed = parseLines( spec );
 		if ( parsed.bad.length ) {
 			/* translators: %s: parts of the line list that are not understood */
-			return sprintf( __( 'Not understood: %s. Use numbers and ranges, for example 2, 5-7.', 'code-beautifier-block' ), parsed.bad.join( ', ' ) );
+			return sprintf( __( 'Not understood: %s. Use numbers and ranges, for example 2, 5-7.', 'lw-code-beautifier-block' ), parsed.bad.join( ', ' ) );
 		}
 		if ( parsed.count ) {
 			/* translators: %d: number of highlighted lines */
-			return sprintf( _n( '%d line will be highlighted.', '%d lines will be highlighted.', parsed.count, 'code-beautifier-block' ), parsed.count );
+			return sprintf( _n( '%d line will be highlighted.', '%d lines will be highlighted.', parsed.count, 'lw-code-beautifier-block' ), parsed.count );
 		}
-		return __( 'For example 2, 5-7', 'code-beautifier-block' );
+		return __( 'For example 2, 5-7', 'lw-code-beautifier-block' );
 	}
 
 	function Edit( props ) {
@@ -141,9 +141,9 @@
 			null,
 			el(
 				components.PanelBody,
-				{ title: __( 'Code', 'code-beautifier-block' ) },
+				{ title: __( 'Code', 'lw-code-beautifier-block' ) },
 				el( components.SelectControl, {
-					label: __( 'Language', 'code-beautifier-block' ),
+					label: __( 'Language', 'lw-code-beautifier-block' ),
 					value: attributes.language,
 					options: languages,
 					onChange: function ( value ) {
@@ -153,7 +153,7 @@
 					__next40pxDefaultSize: true,
 				} ),
 				el( components.TextControl, {
-					label: __( 'File name or caption', 'code-beautifier-block' ),
+					label: __( 'File name or caption', 'lw-code-beautifier-block' ),
 					value: attributes.title,
 					onChange: function ( value ) {
 						setAttributes( { title: value } );
@@ -162,12 +162,12 @@
 					__next40pxDefaultSize: true,
 				} ),
 				el( components.SelectControl, {
-					label: __( 'Line numbers', 'code-beautifier-block' ),
+					label: __( 'Line numbers', 'lw-code-beautifier-block' ),
 					value: attributes.lineNumbers,
 					options: [
-						{ value: 'auto', label: __( 'From three lines on', 'code-beautifier-block' ) },
-						{ value: 'on', label: __( 'Always', 'code-beautifier-block' ) },
-						{ value: 'off', label: __( 'Never', 'code-beautifier-block' ) },
+						{ value: 'auto', label: __( 'From three lines on', 'lw-code-beautifier-block' ) },
+						{ value: 'on', label: __( 'Always', 'lw-code-beautifier-block' ) },
+						{ value: 'off', label: __( 'Never', 'lw-code-beautifier-block' ) },
 					],
 					onChange: function ( value ) {
 						setAttributes( { lineNumbers: value } );
@@ -176,7 +176,7 @@
 					__next40pxDefaultSize: true,
 				} ),
 				el( components.TextControl, {
-					label: __( 'First line number', 'code-beautifier-block' ),
+					label: __( 'First line number', 'lw-code-beautifier-block' ),
 					type: 'number',
 					min: 0,
 					value: String( attributes.startLine ),
@@ -188,7 +188,7 @@
 					__next40pxDefaultSize: true,
 				} ),
 				el( components.TextControl, {
-					label: __( 'Highlight lines', 'code-beautifier-block' ),
+					label: __( 'Highlight lines', 'lw-code-beautifier-block' ),
 					help: linesHelp( attributes.highlightLines ),
 					className: parseLines( attributes.highlightLines ).bad.length ? 'cbb-editor__invalid' : undefined,
 					value: attributes.highlightLines,
@@ -199,8 +199,8 @@
 					__next40pxDefaultSize: true,
 				} ),
 				el( components.ToggleControl, {
-					label: __( 'Wrap long lines', 'code-beautifier-block' ),
-					help: __( 'Readers can switch this with the button above the code.', 'code-beautifier-block' ),
+					label: __( 'Wrap long lines', 'lw-code-beautifier-block' ),
+					help: __( 'Readers can switch this with the button above the code.', 'lw-code-beautifier-block' ),
 					checked: attributes.wrap,
 					onChange: function ( value ) {
 						setAttributes( { wrap: value } );
@@ -208,8 +208,8 @@
 					__nextHasNoMarginBottom: true,
 				} ),
 				el( components.ToggleControl, {
-					label: __( 'Collapse long code', 'code-beautifier-block' ),
-					help: __( 'From 25 lines on, readers first see 15 lines and a button that shows all. The whole code stays in the page and is copied in full.', 'code-beautifier-block' ),
+					label: __( 'Collapse long code', 'lw-code-beautifier-block' ),
+					help: __( 'From 25 lines on, readers first see 15 lines and a button that shows all. The whole code stays in the page and is copied in full.', 'lw-code-beautifier-block' ),
 					checked: !! attributes.collapse,
 					onChange: function ( value ) {
 						setAttributes( { collapse: value } );
@@ -277,7 +277,7 @@
 				{
 					className: 'cbb-editor__gutter',
 					role: 'group',
-					'aria-label': __( 'Line numbers: switch the highlighting of a line', 'code-beautifier-block' ),
+					'aria-label': __( 'Line numbers: switch the highlighting of a line', 'lw-code-beautifier-block' ),
 				},
 				codeLines.map( function ( line, index ) {
 					var number = start + index;
@@ -290,7 +290,7 @@
 							'aria-pressed': marked[ number ] ? 'true' : 'false',
 							tabIndex: index === Math.min( focusLine, codeLines.length - 1 ) ? 0 : -1,
 							/* translators: %d: line number */
-							'aria-label': sprintf( __( 'Highlight line %d', 'code-beautifier-block' ), number ),
+							'aria-label': sprintf( __( 'Highlight line %d', 'lw-code-beautifier-block' ), number ),
 							onClick: function ( event ) {
 								setFocusLine( index );
 								toggleLine( number, event.shiftKey );
@@ -318,7 +318,7 @@
 		var languageMenu = components.ToolbarDropdownMenu
 			? el( components.ToolbarDropdownMenu, {
 				icon: 'editor-code',
-				label: __( 'Language', 'code-beautifier-block' ),
+				label: __( 'Language', 'lw-code-beautifier-block' ),
 				text: current ? current.label : attributes.language,
 				controls: languages.map( function ( l ) {
 					return {
@@ -341,7 +341,7 @@
 				null,
 				el( components.ToolbarButton, {
 					icon: isPreview ? 'edit' : 'visibility',
-					label: isPreview ? __( 'Edit code', 'code-beautifier-block' ) : __( 'Preview', 'code-beautifier-block' ),
+					label: isPreview ? __( 'Edit code', 'lw-code-beautifier-block' ) : __( 'Preview', 'lw-code-beautifier-block' ),
 					isPressed: isPreview,
 					onClick: function () {
 						setPreview( ! isPreview );
@@ -371,25 +371,34 @@
 								'span',
 								null,
 								/* translators: %d: number of lines of code */
-								sprintf( _n( '%d line', '%d lines', lineCount, 'code-beautifier-block' ), lineCount )
+								sprintf( _n( '%d line', '%d lines', lineCount, 'lw-code-beautifier-block' ), lineCount )
 							)
 							: null,
-						el( 'span', { className: 'cbb-editor__chip' + ( attributes.wrap ? ' is-on' : '' ) }, attributes.wrap ? __( 'Wraps', 'code-beautifier-block' ) : __( 'Scrolls', 'code-beautifier-block' ) ),
+						el(
+							'span',
+							{
+								className: 'cbb-editor__chip' + ( attributes.wrap ? ' is-on' : '' ),
+								title: attributes.wrap
+									? __( 'Long lines wrap on the page. While editing, every line stays on one row, so the line numbers stay next to their line.', 'lw-code-beautifier-block' )
+									: __( 'Long lines scroll sideways inside the block on the page.', 'lw-code-beautifier-block' ),
+							},
+							attributes.wrap ? __( 'Wraps on the page', 'lw-code-beautifier-block' ) : __( 'Scrolls on the page', 'lw-code-beautifier-block' )
+						),
 						longest > 80
 							? el(
 								'span',
 								{
 									className: 'cbb-editor__chip' + ( attributes.wrap ? '' : ' is-warn' ),
 									title: attributes.wrap
-										? __( 'Long lines wrap inside the block.', 'code-beautifier-block' )
-										: __( 'Without wrapping, long lines scroll sideways inside the block, especially on phones.', 'code-beautifier-block' ),
+										? __( 'Long lines wrap inside the block.', 'lw-code-beautifier-block' )
+										: __( 'Without wrapping, long lines scroll sideways inside the block, especially on phones.', 'lw-code-beautifier-block' ),
 								},
 								/* translators: %d: number of characters of the longest line */
-								sprintf( __( 'Longest line: %d characters', 'code-beautifier-block' ), longest )
+								sprintf( __( 'Longest line: %d characters', 'lw-code-beautifier-block' ), longest )
 							)
 							: null,
 						attributes.highlightLines && parseLines( attributes.highlightLines ).count
-							? el( 'span', { className: 'cbb-editor__chip is-mark' }, __( 'Highlighted lines', 'code-beautifier-block' ) )
+							? el( 'span', { className: 'cbb-editor__chip is-mark' }, __( 'Highlighted lines', 'lw-code-beautifier-block' ) )
 							: null
 					)
 				),
@@ -407,8 +416,8 @@
 							onChange: function ( value ) {
 								setAttributes( { code: value } );
 							},
-							placeholder: __( 'Paste or write code…', 'code-beautifier-block' ),
-							'aria-label': __( 'Code', 'code-beautifier-block' ),
+							placeholder: __( 'Paste or write code…', 'lw-code-beautifier-block' ),
+							'aria-label': __( 'Code', 'lw-code-beautifier-block' ),
 							spellCheck: false,
 							autoCapitalize: 'off',
 							autoComplete: 'off',

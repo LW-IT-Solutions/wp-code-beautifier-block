@@ -17,7 +17,7 @@
 	--cbb-head-bg: #eef1f4;
 	--cbb-border: #d0d7de;
 	--cbb-muted: #59636e;
-	--cbb-gutter: #8c959f;
+	--cbb-gutter: #656d76;
 	--cbb-mark: rgba(212, 167, 44, 0.18);
 	--cbb-mark-edge: #d4a72c;
 	--cbb-focus: #0969da;
@@ -50,7 +50,7 @@
 		--cbb-head-bg: #161d23;
 		--cbb-border: #2d3748;
 		--cbb-muted: #9aa7b4;
-		--cbb-gutter: #5d6b78;
+		--cbb-gutter: #7d8590;
 		--cbb-mark: rgba(242, 204, 96, 0.13);
 		--cbb-mark-edge: #e3b341;
 		--cbb-focus: #58a6ff;
@@ -83,7 +83,7 @@
 	--cbb-head-bg: #eef1f4;
 	--cbb-border: #d0d7de;
 	--cbb-muted: #59636e;
-	--cbb-gutter: #8c959f;
+	--cbb-gutter: #656d76;
 	--cbb-mark: rgba(212, 167, 44, 0.18);
 	--cbb-mark-edge: #d4a72c;
 	--cbb-focus: #0969da;
@@ -115,7 +115,7 @@
 	--cbb-head-bg: #161d23;
 	--cbb-border: #2d3748;
 	--cbb-muted: #9aa7b4;
-	--cbb-gutter: #5d6b78;
+	--cbb-gutter: #7d8590;
 	--cbb-mark: rgba(242, 204, 96, 0.13);
 	--cbb-mark-edge: #e3b341;
 	--cbb-focus: #58a6ff;
@@ -438,7 +438,7 @@
 	height: 8px;
 	border-radius: 50%;
 	background: var(--cbb-lang);
-	box-shadow: 0 0 0 1px color-mix(in srgb, var(--cbb-fg) 12%, transparent);
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--cbb-fg) 30%, transparent);
 }
 
 /* File name with a file symbol, separated from the language. */
@@ -725,5 +725,57 @@
 
 	.cbb .cbb-more svg {
 		transition: transform 0.2s;
+	}
+}
+
+/* ---- 1.2.1 ---------------------------------------------------------- */
+
+/* Language mark of CSS: a lighter purple on dark backgrounds (the brand purple is too dark there). */
+@media (prefers-color-scheme: dark) {
+	.cbb[data-lang="css"] {
+		--cbb-lang: #a371f7;
+	}
+
+	:root[data-theme="light"] .cbb[data-lang="css"],
+	:root.light .cbb[data-lang="css"],
+	.cbb.cbb--light[data-lang="css"] {
+		--cbb-lang: #663399;
+	}
+}
+
+:root[data-theme="dark"] .cbb[data-lang="css"],
+:root.dark .cbb[data-lang="css"],
+.is-dark-theme .cbb[data-lang="css"],
+.cbb.cbb--dark[data-lang="css"] {
+	--cbb-lang: #a371f7;
+}
+
+/*
+ * Wrap mode: wrapped rows continue under the indentation of their line
+ * (hanging indent). The renderer sets --cbb-indent (columns) on indented lines
+ * and keeps the indentation together with the first token, so a line number
+ * never stands alone on an empty row. At most half the width is indented.
+ */
+.cbb.cbb--wrap .cbb-line {
+	--cbb-hang: min(calc(var(--cbb-indent, 0) * 1ch), 50%);
+	padding-left: calc(16px + var(--cbb-hang));
+	text-indent: calc(-1 * var(--cbb-hang));
+}
+
+.cbb.cbb--wrap.cbb--numbers .cbb-line {
+	padding-left: calc(var(--cbb-digits, 2) * 1ch + 24px + var(--cbb-hang));
+}
+
+.cbb.cbb--wrap.cbb--numbers .cbb-line::before {
+	text-indent: 0;
+}
+
+.cbb .cbb-indent {
+	white-space: pre;
+}
+
+@media (max-width: 600px) {
+	.cbb.cbb--wrap .cbb-line {
+		padding-left: calc(12px + var(--cbb-hang));
 	}
 }

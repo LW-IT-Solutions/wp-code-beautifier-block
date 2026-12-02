@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name:       Code Beautifier Block
+ * Plugin Name:       LW Code Beautifier Block
  * Description:       A code block with server-side syntax highlighting that stays inside the layout: long lines wrap or scroll within the block, never the page.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            LW IT Solutions
  * Author URI:        https://www.lukaswojcik.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       code-beautifier-block
+ * Text Domain:       lw-code-beautifier-block
  *
  * @package Code_Beautifier_Block
  */

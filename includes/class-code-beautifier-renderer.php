@@ -55,8 +55,12 @@ final class Code_Beautifier_Renderer {
 		$body = '';
 		foreach ( $lines as $i => $html ) {
 			$class = isset( $marked[ $start + $i ] ) ? 'cbb-line cbb-line--marked' : 'cbb-line';
+			// 1.2.1: the indentation of a line stays together with its first token, and wrapped
+			// rows continue under the indentation (hanging indent in wrap mode, see style.css).
+			list( $html, $columns ) = self::indent( $html );
+			$style                  = $columns > 0 ? ' style="' . esc_attr( '--cbb-indent:' . $columns ) . '"' : '';
 			// $html is already escaped token by token in lines().
-			$body .= '<span class="' . esc_attr( $class ) . '">' . $html . ( $i < $count - 1 ? "\n" : '' ) . '</span>';
+			$body .= '<span class="' . esc_attr( $class ) . '"' . $style . '>' . $html . ( $i < $count - 1 ? "\n" : '' ) . '</span>';
 		}
 
 		$classes = array( 'cbb' );
@@ -126,19 +130,19 @@ final class Code_Beautifier_Renderer {
 	 */
 	private static function interface_texts( $block ) {
 		$texts = array(
-			'copy'            => __( 'Copy', 'code-beautifier-block' ),
-			'copy_name'       => __( 'Copy code', 'code-beautifier-block' ),
-			'wrap'            => __( 'Wrap long lines', 'code-beautifier-block' ),
+			'copy'            => __( 'Copy', 'lw-code-beautifier-block' ),
+			'copy_name'       => __( 'Copy code', 'lw-code-beautifier-block' ),
+			'wrap'            => __( 'Wrap long lines', 'lw-code-beautifier-block' ),
 			/* translators: %s: title of the code block, or the name of its language. */
-			'region'          => __( 'Code example: %s', 'code-beautifier-block' ),
-			'status_done'     => __( 'Code copied to the clipboard.', 'code-beautifier-block' ),
-			'status_failed'   => __( 'Copying failed. The code is selected for copying with Ctrl+C or ⌘+C.', 'code-beautifier-block' ),
-			'status_noselect' => __( 'Copying failed.', 'code-beautifier-block' ),
+			'region'          => __( 'Code example: %s', 'lw-code-beautifier-block' ),
+			'status_done'     => __( 'Code copied to the clipboard.', 'lw-code-beautifier-block' ),
+			'status_failed'   => __( 'Copying failed. The code is selected for copying with Ctrl+C or ⌘+C.', 'lw-code-beautifier-block' ),
+			'status_noselect' => __( 'Copying failed.', 'lw-code-beautifier-block' ),
 			/* translators: %d: line number */
-			'status_line'     => __( 'Line %d selected. Copy it with Ctrl+C or ⌘+C.', 'code-beautifier-block' ),
+			'status_line'     => __( 'Line %d selected. Copy it with Ctrl+C or ⌘+C.', 'lw-code-beautifier-block' ),
 			/* translators: %d: number of lines of the code sample */
-			'more'            => __( 'Show all lines (%d)', 'code-beautifier-block' ),
-			'less'            => __( 'Show fewer lines', 'code-beautifier-block' ),
+			'more'            => __( 'Show all lines (%d)', 'lw-code-beautifier-block' ),
+			'less'            => __( 'Show fewer lines', 'lw-code-beautifier-block' ),
 		);
 
 		$post_id = ( $block instanceof WP_Block && ! empty( $block->context['postId'] ) ) ? absint( $block->context['postId'] ) : absint( get_the_ID() );
@@ -173,7 +177,7 @@ final class Code_Beautifier_Renderer {
 		}
 		$controller = WP_Translation_Controller::get_instance();
 		foreach ( $source as $key => $text ) {
-			$translated    = $controller->translate( $text, '', 'code-beautifier-block', $locale );
+			$translated    = $controller->translate( $text, '', 'lw-code-beautifier-block', $locale );
 			$texts[ $key ] = ( is_string( $translated ) && '' !== $translated ) ? $translated : $text;
 		}
 		return $texts;
@@ -197,14 +201,14 @@ final class Code_Beautifier_Renderer {
 		if ( ! class_exists( 'WP_Translation_Controller' ) || ! is_object( $wp_textdomain_registry ) ) {
 			return false;
 		}
-		$path = $wp_textdomain_registry->get( 'code-beautifier-block', $locale );
+		$path = $wp_textdomain_registry->get( 'lw-code-beautifier-block', $locale );
 		if ( ! $path ) {
 			return false;
 		}
 		$controller = WP_Translation_Controller::get_instance();
 		foreach ( array( '.l10n.php', '.mo' ) as $extension ) {
-			$file = trailingslashit( $path ) . 'code-beautifier-block-' . $locale . $extension;
-			if ( is_readable( $file ) && $controller->load_file( $file, 'code-beautifier-block', $locale ) ) {
+			$file = trailingslashit( $path ) . 'lw-code-beautifier-block-' . $locale . $extension;
+			if ( is_readable( $file ) && $controller->load_file( $file, 'lw-code-beautifier-block', $locale ) ) {
 				$loaded[ $locale ] = true;
 				break;
 			}
@@ -309,6 +313,27 @@ final class Code_Beautifier_Renderer {
 			}
 		}
 		return $lines;
+	}
+
+	/**
+	 * Wraps the leading spaces and tabs of a line in a span that does not break, so a
+	 * wrapped line never leaves its line number alone on an otherwise empty row, and
+	 * counts the indentation in columns (tab stops every 4 columns, like tab-size).
+	 * Only markup is added; the text of the line, and so what is copied, stays the same.
+	 *
+	 * @param string $html Escaped HTML of one line.
+	 * @return array HTML and number of columns.
+	 */
+	private static function indent( $html ) {
+		if ( ! preg_match( '~^((?:<span class="[a-z-]+">)*)([ \t]+)(?![ \t]|</|$)~', $html, $m ) ) {
+			return array( $html, 0 );
+		}
+		$columns = 0;
+		foreach ( str_split( $m[2] ) as $char ) {
+			$columns = ( "\t" === $char ) ? ( intdiv( $columns, 4 ) + 1 ) * 4 : $columns + 1;
+		}
+		$html = $m[1] . '<span class="cbb-indent">' . $m[2] . '</span>' . substr( $html, strlen( $m[0] ) );
+		return array( $html, min( $columns, 200 ) );
 	}
 
 	/**

@@ -1,10 +1,10 @@
-=== Code Beautifier Block ===
+=== LW Code Beautifier Block ===
 Contributors: lwitsolutions
 Tags: code, syntax highlighting, code block, snippet, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ A code block with server-side syntax highlighting that stays inside your layout,
 
 == Description ==
 
-Code Beautifier Block adds one block for code. It was written for a site where every other code plugin failed in one of three ways: it broke the theme's layout, it formatted code badly, or it could not cope with long text without spaces such as URLs, hashes or base64 strings.
+LW Code Beautifier Block adds one block for code. It was written for a site where every other code plugin failed in one of three ways: it broke the theme's layout, it formatted code badly, or it could not cope with long text without spaces such as URLs, hashes or base64 strings.
 
 What it does differently:
 
@@ -21,8 +21,11 @@ What it does differently:
 * **Highlights on the server.** No highlighting library is loaded in the browser and nothing flickers after loading. The page contains finished markup.
 * **Readable fallback.** The post content keeps a plain `<pre><code>` copy of the code. If the plugin is ever deactivated, the code is still shown.
 * **Copy and wrap buttons.** Readers can copy the code (line numbers are never copied) and switch line wrapping per block. The result of copying appears in a status line below the code, which screen readers announce; the button keeps its label and the keyboard focus.
-* **Light and dark.** Colours follow the visitor's system setting, or a `data-theme="light|dark"` attribute or `dark` class on the page. All colours are CSS custom properties, so a theme can adjust them.
-* **Line numbers, start number and highlighted lines.** Line numbers appear automatically from three lines on and can be switched on or off per block.
+* **Light and dark.** Colors follow the visitor's system setting, or a `data-theme="light|dark"` attribute or `dark` class on the page. All colors are CSS custom properties, so a theme can adjust them.
+* **Line numbers, start number and highlighted lines.** Line numbers appear automatically from three lines on and can be switched on or off per block. A click on a line number selects that line for copying.
+* **Long samples stay readable.** "Collapse long code" shows the first 15 lines of a long sample with a button for the rest; the whole code stays in the page, is printed and copied in full.
+* **Comfortable editing.** The editor shows line numbers next to the code, marks highlighted lines while typing, switches a highlighted line with a click on its number and warns about very long lines.
+* **Accessible.** The code is a named region, copy results are announced in a status line, buttons keep their focus, are large enough on touch screens and respect "reduce motion". Colors meet WCAG AA contrast in both schemes.
 
 Supported languages: Apache, Bash/Shell, C-like languages (C, C++, Java, Go, Rust), CSS, Diff, Dockerfile, HTML/XML, HTTP, INI/TOML/.env, JavaScript, JSON, Markdown, nginx, PHP (also mixed with HTML), PowerShell, Python, SQL, TypeScript and YAML. "Detect automatically" picks one of them or falls back to plain text.
 
@@ -30,13 +33,13 @@ Existing Code blocks, Preformatted blocks and Code Block Pro blocks can be conve
 
 The plugin stores no options, sets no cookies and makes no external requests.
 
-= Adjusting colours =
+= Adjusting colors =
 
 Set any of the custom properties on `.cbb` in your theme, for example:
 
 `.cbb { --cbb-bg: #101416; --cbb-border: #2d3748; --cbb-radius: 4px; }`
 
-Available: `--cbb-bg`, `--cbb-fg`, `--cbb-head-bg`, `--cbb-border`, `--cbb-muted`, `--cbb-gutter`, `--cbb-mark`, `--cbb-keyword`, `--cbb-string`, `--cbb-number`, `--cbb-function`, `--cbb-variable`, `--cbb-type`, `--cbb-attr`, `--cbb-tag`, `--cbb-constant`, `--cbb-comment`, `--cbb-meta`, `--cbb-font`, `--cbb-font-size`, `--cbb-radius`, `--cbb-lang` (colour mark of the language).
+Available: `--cbb-bg`, `--cbb-fg`, `--cbb-head-bg`, `--cbb-border`, `--cbb-muted`, `--cbb-gutter`, `--cbb-mark`, `--cbb-keyword`, `--cbb-string`, `--cbb-number`, `--cbb-function`, `--cbb-variable`, `--cbb-type`, `--cbb-attr`, `--cbb-tag`, `--cbb-constant`, `--cbb-comment`, `--cbb-meta`, `--cbb-font`, `--cbb-font-size`, `--cbb-radius`, `--cbb-lang` (color mark of the language).
 
 == Installation ==
 
@@ -64,10 +67,18 @@ Yes, per block in the block settings ("Wrap long lines"). Readers can still swit
 
 == Screenshots ==
 
-1. A PHP sample in the dark colour scheme with a file name, line numbers and two highlighted lines.
+1. A PHP sample in the dark color scheme with a file name, line numbers and two highlighted lines.
 2. Light mode: a long URL without spaces wraps inside the block instead of widening the page.
 
 == Changelog ==
+
+= 1.2.1 =
+* New name for the plugin directory: LW Code Beautifier Block (text domain lw-code-beautifier-block). The block name `code-beautifier-block/code` is unchanged, so existing posts keep working.
+* Line numbers have more contrast in the light and the dark scheme (4.9:1 and 5:1).
+* The color mark of CSS is lighter in the dark scheme, and every language mark has a clearer outline.
+* Wrap mode: wrapped rows continue under the indentation of their line, and the indentation stays with the first word of the line, so a line number never stands alone on an empty row. The front end adds a span around the indentation and a style variable on indented lines; the text and what is copied are unchanged.
+* Editor: the chips say "Wraps on the page" or "Scrolls on the page" and explain why the field itself does not wrap.
+* The saved block content is unchanged; existing blocks need no update.
 
 = 1.2.0 =
 * "Collapse long code" (block setting, off by default): from 25 lines on, readers first see 15 lines with a fade and a button that shows all lines. The whole code stays in the page, is printed in full and is copied in full.

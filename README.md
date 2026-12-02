@@ -1,4 +1,4 @@
-# Code Beautifier Block
+# LW Code Beautifier Block
 
 A WordPress block for code that stays inside the layout. Highlighting happens on the server, long lines wrap or scroll inside the block, and unbroken strings such as URLs, hashes or base64 never push the page sideways.
 
