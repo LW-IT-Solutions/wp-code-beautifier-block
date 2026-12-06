@@ -4,7 +4,7 @@ Tags: code, syntax highlighting, code block, snippet, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,9 +12,9 @@ A code block with server-side syntax highlighting that stays inside your layout,
 
 == Description ==
 
-LW Code Beautifier Block adds one block for code. It was written for a site where every other code plugin failed in one of three ways: it broke the theme's layout, it formatted code badly, or it could not cope with long text without spaces such as URLs, hashes or base64 strings.
+LW Code Beautifier Block adds one block for code samples. It is built for three things: the block stays inside the content column of the theme, the code is highlighted and easy to read, and long text without spaces, such as URLs, hashes or base64 strings, wraps or scrolls inside the block instead of widening the page.
 
-What it does differently:
+Features:
 
 * **Stays in its column.** The block never becomes wider than the content area, not even in flex or grid layouts. Long lines either wrap inside the block or scroll inside the block, never the page.
 * **Breaks unbroken strings.** In wrap mode a 300-character URL or token breaks at any character instead of pushing the layout sideways.
@@ -47,6 +47,16 @@ Available: `--cbb-bg`, `--cbb-fg`, `--cbb-head-bg`, `--cbb-border`, `--cbb-muted
 2. Activate it.
 3. In the block editor, add the block "Code Beautifier" and paste your code.
 
+The plugin has no settings page. Everything is set per block in the block settings sidebar (panel "Code"):
+
+* **Language:** "Detect automatically" (default) or one of the supported languages. The language can also be chosen in the block toolbar.
+* **File name or caption:** optional text shown in the header of the block.
+* **Line numbers:** "From three lines on" (default), "Always" or "Never".
+* **First line number:** the number of the first line, for example for an excerpt from a longer file.
+* **Highlight lines:** line numbers and ranges, for example `2, 5-7`. In the editor, a click on a line number switches that line too.
+* **Wrap long lines:** on by default. When it is off, long lines scroll inside the block. Readers can switch it with the button above the code.
+* **Collapse long code:** off by default. From 25 lines on, readers first see 15 lines and a button that shows all lines.
+
 == Frequently Asked Questions ==
 
 = Does it load JavaScript on every page? =
@@ -71,6 +81,9 @@ Yes, per block in the block settings ("Wrap long lines"). Readers can still swit
 2. Light mode: a long URL without spaces wraps inside the block instead of widening the page.
 
 == Changelog ==
+
+= 1.2.2 =
+* Readme: the description now only describes what the block does, and the installation section explains every block setting. No code changes.
 
 = 1.2.1 =
 * New name for the plugin directory: LW Code Beautifier Block (text domain lw-code-beautifier-block). The block name `code-beautifier-block/code` is unchanged, so existing posts keep working.
